@@ -70,9 +70,17 @@ export default function RootLayout({
             <Link href="/cgu" className="font-bold underline hover:text-logcol2">
               CGU
             </Link>
-            {/* <div>Ce site a été réalisé par <Link href="https://yasserm.vercel.app/" className="font-bold underline hover:text-logcol2">
-             Yasser
-            </Link></div> */}
+            <div>
+              Ce site a été réalisé par{" "}
+              <a
+                href="https://yesir-design-web.vercel.app/fr/projets/cyno-protection-service"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline hover:text-logcol2"
+              >
+                Yesir Design
+              </a>
+            </div>
             
             
             </div>
