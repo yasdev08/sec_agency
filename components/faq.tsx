@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import JsonLd from "@/components/jsonLd";
 
 const faqs = [
   {
@@ -41,6 +42,16 @@ const faqs = [
 export default function Faq() {
   return (
     <section className="section" aria-labelledby="faq-title">
+      <JsonLd
+        data={{
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        }}
+      />
       <div className="shell grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <h2 id="faq-title" className="h-section">
           Questions fréquentes

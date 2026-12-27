@@ -3,6 +3,8 @@ import LegalPage from "@/components/legalPage";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
+  description:
+    "Mentions légales de Cyno Protection Service : identification, autorisation CNAPS, hébergement et données personnelles.",
   alternates: { canonical: "/mentions-legales" },
 };
 

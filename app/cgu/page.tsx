@@ -3,6 +3,8 @@ import LegalPage from "@/components/legalPage";
 
 export const metadata: Metadata = {
   title: "Conditions générales d'utilisation",
+  description:
+    "Conditions générales d'utilisation du site de Cyno Protection Service, entreprise de sécurité privée à Aubervilliers.",
   alternates: { canonical: "/cgu" },
 };
 

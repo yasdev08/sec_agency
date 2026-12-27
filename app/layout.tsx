@@ -16,11 +16,13 @@ const montserrat = Montserrat({ subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "CpService - Votre Expert en Sécurité Privée en France",
+    default: "Sécurité privée à Paris et en France | Cyno Protection Service",
     template: "%s | Cyno Protection Service",
   },
+  openGraph: { type: "website", locale: "fr_FR", siteName: site.name },
+  twitter: { card: "summary_large_image" },
   description:
-    "CPService offre des solutions de sécurité : vigiles, sécurité événementielle, gestion de foule, et protection rapprochée. Faites confiance à nos experts.",
+    "Agents de sécurité, agents incendie SSIAP et maîtres-chiens pour vos événements, commerces et sites. Disponibles 24h/24 partout en France. Devis gratuit sous 24h.",
 };
 
 export default function RootLayout({
