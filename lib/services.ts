@@ -51,8 +51,8 @@ export const services: Service[] = [
       "Files d'attente, vérification des accès et circulation fluide dans les lieux à forte densité.",
     intro:
       "Nous offrons des services spécialisés pour gérer les foules et contrôler les accès, garantissant une circulation fluide et sécurisée dans des environnements à forte densité.",
-    image: "/assets/controle-d'acces.jpg",
-    imageAlt: "Main posée sur un lecteur de contrôle d'accès",
+    image: "/assets/sec-agent.jpg",
+    imageAlt: "Agent de sécurité de dos à la barrière d'entrée d'un site",
     features: [
       "Gestion des files d'attente pour éviter les débordements",
       "Contrôles rigoureux d'accès (vérification des badges et invitations)",
@@ -112,8 +112,8 @@ export const services: Service[] = [
       "Protection de vos sites contre les intrusions, les vols et les actes de vandalisme.",
     intro:
       "Nos services de sécurisation protègent vos sites sensibles, sièges sociaux et chantiers contre les intrusions, vols et actes de vandalisme.",
-    image: "/assets/sec-agent.jpg",
-    imageAlt: "Agent de sécurité de dos devant l'entrée d'un site",
+    image: "/assets/portrait-male-security-guard-with-uniform.jpg",
+    imageAlt: "Agent de sécurité surveillant des écrans de vidéosurveillance",
     features: [
       "Surveillance physique et patrouilles régulières",
       "Systèmes de vidéosurveillance avancés",
@@ -170,8 +170,8 @@ export const services: Service[] = [
       "Protection de vos produits, de vos clients et de votre image, avec une présence discrète.",
     intro:
       "Nos services de sécurité dédiés aux boutiques, maisons de luxe et grandes surfaces protègent vos produits, vos clients et votre image de marque. Nous assurons un environnement sûr et serein, adapté à vos besoins.",
-    image: "/assets/sec-hotel-de-luxe.jpg",
-    imageAlt: "Agent en costume, oreillette en main, devant un hôtel",
+    image: "/assets/securite-boutique-paris.jpg",
+    imageAlt: "Agent de sécurité en costume devant une boutique parisienne",
     features: [
       "Surveillance active et dissuasion contre les vols et les intrusions",
       "Gestion stricte des entrées et sorties pour limiter l'accès non autorisé",

@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import Cta from "@/components/cta";
+import JsonLd from "@/components/jsonLd";
 import { services } from "@/lib/services";
+import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {};
   return {
     title: service.title,
-    description: service.summary,
+    description: `${service.summary} Intervention partout en France, devis gratuit.`,
     alternates: { canonical: `/services/${slug}` },
   };
 }
@@ -32,6 +34,36 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "Service",
+              name: service.title,
+              description: service.intro,
+              url: `${site.url}/services/${slug}`,
+              areaServed: { "@type": "Country", name: "France" },
+              provider: {
+                "@type": "LocalBusiness",
+                "@id": `${site.url}/#business`,
+                name: site.name,
+              },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Services",
+                  item: `${site.url}/services`,
+                },
+                { "@type": "ListItem", position: 2, name: service.title },
+              ],
+            },
+          ],
+        }}
+      />
       <div className="shell pb-16 pt-8 md:pb-24">
         <nav aria-label="Fil d'Ariane" className="text-sm text-sectext">
           <Link href="/services" className="inline-block py-2 underline underline-offset-4 hover:text-ink">
