@@ -9,8 +9,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        ink: "#0d1b2e",
         custom_red: "#ae2829ff",
         custom_blue: "#004aadff",
         bg: "#f7f7f7",
@@ -20,6 +19,7 @@ export default {
         logcol1:"#004aadff",
         logcol2:"#ae2829ff"
       },
+      minHeight: { 11: "2.75rem", 12: "3rem" },
     },
   },
   plugins: [],

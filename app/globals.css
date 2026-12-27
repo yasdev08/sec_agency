@@ -2,20 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  html {
+    /* Keeps anchor targets clear of the sticky header */
+    scroll-padding-top: 6rem;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-white text-primtext antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #004aad;
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .h-page {
+    @apply text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl;
+  }
+
+  .h-section {
+    @apply text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-4xl;
+  }
+
+  .lead {
+    @apply max-w-2xl text-lg leading-relaxed text-sectext;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-center font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-logcol2 text-white hover:bg-red-900;
+  }
+
+  .btn-secondary {
+    @apply border border-gray-300 bg-white text-ink hover:border-ink;
+  }
+
+  .btn-on-dark {
+    @apply border border-white/60 text-white hover:bg-white hover:text-ink;
+  }
+
+  .field {
+    @apply min-h-12 w-full rounded-md border border-gray-400 bg-white px-4 py-3 text-base text-ink placeholder:text-gray-500 hover:border-gray-600;
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-logcol2;
+  }
+
+  .text-link {
+    @apply font-semibold text-logcol1 underline underline-offset-4 hover:text-ink;
+  }
 }

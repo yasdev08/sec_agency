@@ -1,181 +1,224 @@
-import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+"use client";
+
+import { useRef, useState } from "react";
+import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import emailjs from "@emailjs/browser";
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
+import Field from "@/components/field";
+import { site } from "@/lib/site";
+import { emailError, nameError, phoneError } from "@/lib/validation";
 
-const Mymap = dynamic(() => import('../components/map'), {
-  ssr: false, // Prevents server-side rendering
+const Mymap = dynamic(() => import("../components/map"), {
+  ssr: false, // Leaflet needs the browser
+  loading: () => <div className="h-72 bg-gray-200" />,
 });
 
+const empty = { from_name: "", from_number: "", from_email: "", message: "" };
+type Values = typeof empty;
 
 export default function Contactform() {
-  const [from_name, setFrom_name] = useState("");
-  const [from_email, setFrom_email] = useState("");
-  const [message, setMessage] = useState("");
-  const [from_number, setFrom_number] = useState("");
-  
-  
+  const [values, setValues] = useState(empty);
+  const [errors, setErrors] = useState<Partial<Values>>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">(
+    "idle"
+  );
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setValues((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
 
-    const templateParams = {
-      from_name: from_name,
-      from_email: from_email,
-      from_number: from_number,
-      message: message,
+    const found: Partial<Values> = {
+      from_name: nameError(values.from_name),
+      from_number: phoneError(values.from_number),
+      from_email: emailError(values.from_email),
+      message: values.message.trim() ? undefined : "Écrivez votre message.",
     };
+    setErrors(found);
+    const firstInvalid = Object.entries(found).find(([, error]) => error)?.[0];
+    if (firstInvalid) {
+      formRef.current
+        ?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)
+        ?.focus();
+      return;
+    }
 
-    emailjs
-      .send(
+    setStatus("sending");
+    try {
+      await emailjs.send(
         "default_service",
         "template_5bzixp5",
-        templateParams,
+        values,
         "BznnDkit0tmvMkfep"
-      )
-      .then(
-        (result) => {
-          console.log("Email sent:", result.text);
-          alert("Message sent successfully!");
-          // Reset form fields
-          setFrom_name("");
-          setFrom_number("");
-          setFrom_email("");
-          setMessage("");
-        },
-        (error) => {
-          console.log("Failed to send message:", error.text);
-          alert("Failed to send message, please try again.");
-        }
       );
+      setValues(empty);
+      setStatus("sent");
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      setStatus("failed");
+    }
   };
+
   return (
-    <section className="py-20 bg-bg" id="contact">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-12 text-navtext text-center">
-          Contactez Nous
+    <section
+      className="section bg-bg"
+      id="contact"
+      aria-labelledby="contact-title"
+    >
+      <div className="shell">
+        <h2 id="contact-title" className="h-section">
+          Contactez-nous
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <p className="lead mt-4">
+          Une question, un besoin particulier ? Écrivez-nous ou appelez-nous.
+          Pour un chiffrage, passez par la{" "}
+          <Link href="/devis" className="text-link">
+            demande de devis
+          </Link>
+          .
+        </p>
+
+        <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label htmlFor="from_name" className="block mb-2 text-primtext">
-                  Nom Complet
-                </label>
-                <input
-                  type="text"
-                  id="from_name"
-                  value={from_name}
-                  onChange={(e) => setFrom_name(e.target.value)}
-                  required
-                  placeholder="Tapez Votre Nom / Nom de la société"
-                  className="w-full px-4 py-2 rounded bg-bg text-sectext border-gray-500 border-2"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="from_number"
-                  className="block mb-2 text-primtext"
-                >
-                  Numéro Téléphone
-                </label>
-                <input
-                  type="tel"
-                  id="from_number"
-                  value={from_number}
-                  onChange={(e) => setFrom_number(e.target.value)}
-                  required
-                  placeholder="Tapez Votre Numéro de Téléphone"
-                  className="w-full px-4 py-2 rounded bg-bg text-sectext border-gray-500 border-2"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="from_email"
-                  className="block mb-2 text-primtext"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="from_email"
-                  value={from_email}
-                  onChange={(e) => setFrom_email(e.target.value)}
-                  placeholder="Tapez votre E-mail"
-                  required
-                  className="w-full px-4 py-2 rounded bg-bg text-sectext border-gray-500 border-2"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block mb-2 text-primtext">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tapez votre message"
-                  required
-                  className="w-full px-4 py-2 rounded bg-bg text-sectext h-32 border-gray-500 border-2"
-                ></textarea>
-              </div>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                type="submit"
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-logcol2 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-logcol2"
+            <div aria-live="polite">
+              {status === "sent" && (
+                <div className="flex gap-3 rounded-md border border-green-700 bg-green-50 p-5 text-green-900">
+                  <CheckCircle2
+                    className="mt-0.5 h-6 w-6 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-bold">Message envoyé</p>
+                    <p>Merci, nous vous répondrons rapidement.</p>
+                    <button
+                      type="button"
+                      onClick={() => setStatus("idle")}
+                      className="mt-3 font-semibold underline underline-offset-4"
+                    >
+                      Envoyer un autre message
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {status !== "sent" && (
+              <form
+                ref={formRef}
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-5"
               >
-                Envoyer un message
-                <Send className="ml-2 -mr-1 h-5 w-5 " aria-hidden="true" />
-              </motion.button>
-            </form>
+                <Field
+                  id="from_name"
+                  name="from_name"
+                  label="Nom ou société"
+                  autoComplete="name"
+                  required
+                  value={values.from_name}
+                  onChange={handleChange}
+                  error={errors.from_name}
+                />
+                <Field
+                  id="from_number"
+                  name="from_number"
+                  label="Téléphone"
+                  type="tel"
+                  autoComplete="tel"
+                  required
+                  value={values.from_number}
+                  onChange={handleChange}
+                  error={errors.from_number}
+                />
+                <Field
+                  id="from_email"
+                  name="from_email"
+                  label="E-mail"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={values.from_email}
+                  onChange={handleChange}
+                  error={errors.from_email}
+                />
+                <Field
+                  id="message"
+                  name="message"
+                  label="Message"
+                  multiline
+                  required
+                  value={values.message}
+                  onChange={handleChange}
+                  error={errors.message}
+                />
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="btn btn-primary w-full sm:w-auto"
+                >
+                  {status === "sending" ? "Envoi en cours…" : "Envoyer le message"}
+                </button>
+                {status === "failed" && (
+                  <p role="alert" className="font-medium text-logcol2">
+                    Le message n&apos;a pas pu être envoyé. Réessayez, ou
+                    appelez-nous au {site.phones[0].label}.
+                  </p>
+                )}
+                <p className="text-sm text-sectext">
+                  Vos données servent uniquement à vous répondre.{" "}
+                  <Link href="/mentions-legales" className="underline">
+                    En savoir plus
+                  </Link>
+                </p>
+              </form>
+            )}
           </div>
 
-          <div className="mt-8 text-primtext font-medium">
-            <div className="space-y-4 ">
-              <div className="flex items-center">
-                <Mail className="w-6 h-6 mr-4 text-logcol2" />
-                <Link href="mailto:contact@cpservice.pro" legacyBehavior>
-                  <a target="_blank" rel="noopener noreferrer">
-                    <span>contact@cpservice.pro</span>
-                  </a>
-                </Link>
-              </div>
-              <div className="flex items-center">
-                <Phone className="w-6 h-6 mr-4 text-logcol2" />
-                <Link href="tel:+33623860657" legacyBehavior>
-                  <a target="_blank" rel="noopener noreferrer">
-                    <span>+33 (759) 461-060</span>
-                  </a>
-                </Link>
-              </div>
-              <div className="flex items-center">
-              <Phone className="w-6 h-6 mr-4 text-logcol2" />
-              <Link href="tel:+33623860657" legacyBehavior>
-                  <a target="_blank" rel="noopener noreferrer">
-                    <span>+33 (759) 451-526</span>
-                  </a>
-                </Link>
-                </div>
-              <div className="flex items-center">
-                <MapPin className="w-6 h-6 mr-4 text-logcol2" />
-                <Link
-                  target="_blank "
-                  rel="noopener noreferrer"
-                  href="https://www.google.com/maps/place/107B+Rue+Henri+Barbusse,+93300+Aubervilliers,+France/@48.9099951,2.3908297,17z/data=!3m1!4b1!4m6!3m5!1s0x47e66c39260a5f1d:0x1e011a53d755f9c7!8m2!3d48.9099951!4d2.3908297!16s%2Fg%2F11c0pyx14b?entry=ttu&g_ep=EgoyMDI0MTEwNi4wIKXMDSoASAFQAw%3D%3D"
+          <div>
+            <address className="space-y-1 not-italic">
+              {site.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="flex min-h-12 items-center gap-4 text-lg font-semibold text-ink hover:text-logcol1"
                 >
-                  <span>107B Rue Henri Barbusse 93300 AUBERVILLIERS</span>
-                </Link>
-                
-              </div>
-              <Mymap/>
+                  <Phone className="h-5 w-5 shrink-0 text-logcol2" aria-hidden="true" />
+                  {phone.label}
+                </a>
+              ))}
+              <a
+                href={`mailto:${site.email}`}
+                className="flex min-h-12 items-center gap-4 text-ink hover:text-logcol1"
+              >
+                <Mail className="h-5 w-5 shrink-0 text-logcol2" aria-hidden="true" />
+                {site.email}
+              </a>
+              <a
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 items-center gap-4 text-ink hover:text-logcol1"
+              >
+                <MapPin className="h-5 w-5 shrink-0 text-logcol2" aria-hidden="true" />
+                {site.address}
+              </a>
+            </address>
+            {/* isolate: Leaflet's own z-indexes must stay below the sticky header */}
+            <div className="isolate mt-6 overflow-hidden rounded-md">
+              <Mymap />
             </div>
           </div>
         </div>
       </div>
-      
     </section>
   );
 }

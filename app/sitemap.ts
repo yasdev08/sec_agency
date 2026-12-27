@@ -1,48 +1,21 @@
-import type { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from "next";
+import { services } from "@/lib/services";
+import { site } from "@/lib/site";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://cpservice.pro',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 1,
-    },
-    {
-      url: 'https://cpservice.pro/about',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://cpservice.pro/services',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-        url: 'https://cpservice.pro/testimonials',
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.5,
-    },
-    {
-        url: 'https://cpservice.pro/devis',
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 1,
-    },
-    {
-        url: 'https://cpservice.pro/mentions-legales',
-        lastModified: new Date(),
-        changeFrequency: 'yearly',
-        priority: 0.2,
-    },
-    {
-        url: 'https://cpservice.pro/cgu',
-        lastModified: new Date(),
-        changeFrequency: 'yearly',
-        priority: 0.2,
-    },
-  ]
+  const pages: [string, number][] = [
+    ["", 1],
+    ["/devis", 1],
+    ["/services", 0.8],
+    ...services.map((s): [string, number] => [`/services/${s.slug}`, 0.8]),
+    ["/about", 0.8],
+    ["/mentions-legales", 0.2],
+    ["/cgu", 0.2],
+  ];
+  return pages.map(([path, priority]) => ({
+    url: `${site.url}${path}`,
+    lastModified: new Date(),
+    changeFrequency: priority < 0.5 ? "yearly" : "monthly",
+    priority,
+  }));
 }

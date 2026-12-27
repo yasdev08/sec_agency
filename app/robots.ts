@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://cpservice.pro/sitemap.xml',
+    sitemap: 'https://www.cpservice.pro/sitemap.xml',
   }
 }

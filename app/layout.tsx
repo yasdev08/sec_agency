@@ -1,19 +1,24 @@
 import "./globals.css";
+import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import Nav from "@/components/nav";
+import Footer from "@/components/footer";
 import WhatsappMsg from "@/components/whatsappMsg";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Link from "next/link";
 import { Suspense } from "react";
 import Loading from "./loading";
-import { Heart } from "lucide-react";
+import { site } from "@/lib/site";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
 
-export const metadata = {
-  title: "CpService - Votre Expert en Sécurité Privée en France",
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "CpService - Votre Expert en Sécurité Privée en France",
+    template: "%s | Cyno Protection Service",
+  },
   description:
     "CPService offre des solutions de sécurité : vigiles, sécurité événementielle, gestion de foule, et protection rapprochée. Faites confiance à nos experts.",
 };
@@ -28,11 +33,9 @@ export default function RootLayout({
       <GoogleTagManager gtmId={"GTM-5W9F7HVG"} />
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href="https://www.cpservice.pro" />
-
       </head>
       <body
-        className={`${montserrat.className} bg-gray-100 text-gray-900   min-h-screen flex flex-col`}
+        className={`${montserrat.className} flex min-h-screen flex-col`}
       >
         <noscript>
           <iframe
@@ -42,50 +45,20 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:font-semibold"
+        >
+          Aller au contenu
+        </a>
         <Nav />
 
-        <main className="flex-grow">
-          <Suspense fallback={<Loading/>}>
-          
-          {children}
-          {/*Whatsapp message icon on all pages*/}
-          </Suspense>
+        <main id="contenu" className="flex-grow">
+          <Suspense fallback={<Loading />}>{children}</Suspense>
           <WhatsappMsg />
         </main>
 
-        <footer className="bg-logcol1 py-8 ">
-          
-          <div className="container mx-auto px-4 text-white text-center">
-            
-            <p>
-              &copy; {new Date().getFullYear()} © Cpservice. Tous droits
-              réservés.
-            </p>
-            <p>CNAPS : AUT-093-2123-10-07-20240952904</p>
-            <p>Numéro siret : 898652912</p>
-            <div className="flex-col flex">
-            <Link href="/mentions-legales" className="font-bold underline hover:text-logcol2">
-              Mentions légales
-            </Link>
-            <Link href="/cgu" className="font-bold underline hover:text-logcol2">
-              CGU
-            </Link>
-            <div>
-              Ce site a été réalisé par{" "}
-              <a
-                href="https://yesir-design-web.vercel.app/fr/projets/cyno-protection-service"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold underline hover:text-logcol2"
-              >
-                Yesir Design
-              </a>
-            </div>
-            
-            
-            </div>
-          </div>
-        </footer>
+        <Footer />
 
         <Analytics/>
         <SpeedInsights/>
