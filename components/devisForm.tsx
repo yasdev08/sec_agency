@@ -7,6 +7,7 @@ import emailjs from "@emailjs/browser";
 import { Check, CheckCircle2, Minus, Phone, Plus } from "lucide-react";
 import Field from "@/components/field";
 import { site } from "@/lib/site";
+import { trackLead } from "@/lib/consent";
 import { emailError, nameError, phoneError } from "@/lib/validation";
 
 const emptyForm = {
@@ -52,6 +53,14 @@ const steps = [
 
 type Errors = Partial<Record<keyof typeof emptyForm, string>>;
 
+// The start of today in the visitor's time zone, as a datetime-local value
+const startOfToday = () => {
+  const now = new Date();
+  return `${new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10)}T00:00`;
+};
+
 const formatDate = (value: string) =>
   new Date(value).toLocaleString("fr-FR", {
     dateStyle: "long",
@@ -90,9 +99,11 @@ export default function DevisForm() {
     if (step === 1) {
       const { debutduree, finduree } = formData;
       return {
-        debutduree: debutduree
-          ? undefined
-          : "Indiquez la date et l'heure de début.",
+        debutduree: !debutduree
+          ? "Indiquez la date et l'heure de début."
+          : debutduree < startOfToday()
+            ? "Cette date est déjà passée. Choisissez aujourd'hui ou plus tard."
+            : undefined,
         finduree: !finduree
           ? "Indiquez la date et l'heure de fin."
           : debutduree && finduree <= debutduree
@@ -158,6 +169,7 @@ export default function DevisForm() {
         },
         "BznnDkit0tmvMkfep"
       );
+      trackLead("devis");
       hasMoved.current = true;
       setStatus("sent");
     } catch (error) {
@@ -378,6 +390,7 @@ export default function DevisForm() {
                   label="Début"
                   type="datetime-local"
                   required
+                  min={startOfToday()}
                   value={formData.debutduree}
                   onChange={handleChange}
                   error={errors.debutduree}
@@ -388,7 +401,7 @@ export default function DevisForm() {
                   label="Fin"
                   type="datetime-local"
                   required
-                  min={formData.debutduree || undefined}
+                  min={formData.debutduree || startOfToday()}
                   value={formData.finduree}
                   onChange={handleChange}
                   error={errors.finduree}
@@ -528,12 +541,6 @@ export default function DevisForm() {
               </li>
             )
           )}
-          <li className="flex items-center gap-3">
-            <Image src="/assets/google-icon.png" alt="Google" width={20} height={20} />
-            <span role="img" aria-label="5 étoiles" className="text-amber-500">
-              ★★★★★
-            </span>
-          </li>
         </ul>
       </aside>
     </div>

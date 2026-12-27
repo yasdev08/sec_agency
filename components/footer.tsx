@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettings from "@/components/cookieSettings";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -60,6 +61,9 @@ export default function Footer() {
               <Link href="/cgu" className={link}>
                 CGU
               </Link>
+            </li>
+            <li>
+              <CookieSettings className={link} />
             </li>
           </ul>
         </nav>

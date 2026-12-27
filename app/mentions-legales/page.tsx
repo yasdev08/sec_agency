@@ -83,7 +83,7 @@ Pour exercer ces droits, vous pouvez contacter : contact@cpservice.pro
     title: "Utilisation de cookies",
     content: (<>
     
-    Le site Cyno Protection Service utilise des cookies.
+    Avec votre accord, le site utilise Google Analytics et Google Tag Manager pour compter les visites et les demandes envoyées. Ces outils et leurs cookies ne sont chargés que si vous cliquez sur « Accepter ». Votre choix est conservé six mois sur votre appareil. Vous pouvez le modifier à tout moment avec le lien « Gérer les cookies » en bas de page.
 
 
     

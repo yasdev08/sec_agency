@@ -7,6 +7,7 @@ import emailjs from "@emailjs/browser";
 import dynamic from "next/dynamic";
 import Field from "@/components/field";
 import { site } from "@/lib/site";
+import { trackLead } from "@/lib/consent";
 import { emailError, nameError, phoneError } from "@/lib/validation";
 
 const Mymap = dynamic(() => import("../components/map"), {
@@ -60,6 +61,7 @@ export default function Contactform() {
         values,
         "BznnDkit0tmvMkfep"
       );
+      trackLead("contact");
       setValues(empty);
       setStatus("sent");
     } catch (error) {
