@@ -1,15 +1,20 @@
-import Link from "next/link";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { site } from "@/lib/site";
 
 export default function WhatsappMsg(){
-    const phoneNumber = "+33759451526";
-    const WAmessage = "Hello, I would like to inquire about your services"; // Custom message
+    // On small screens the button would cover the quote form's controls
+    const hideOnMobile = usePathname() === "/devis";
+    const WAmessage = "Bonjour, je souhaite obtenir des informations sur vos services.";
     const whatsappIco = (
       <svg
         xmlns="http://www.w3.org/2000/svg"
         x="0px"
         y="0px"
-        width="50"
-        height="50"
+        aria-hidden="true"
+        width="40"
+        height="40"
         viewBox="0 0 48 48"
       >
         <linearGradient
@@ -60,25 +65,20 @@ export default function WhatsappMsg(){
       </svg>
     );
   
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+    const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
       WAmessage
     )}`;
 
 
     return(
-        <div className="flex items-center">
-                <Link href={whatsappUrl} legacyBehavior>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="whatsapp message"
-                    className="fixed bottom-4 right-4 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition duration-300"
-                  >
-                    {whatsappIco}
-                    
-                  </a>
-                </Link>
-              </div>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Nous écrire sur WhatsApp"
+          className={`fixed bottom-4 right-4 z-40 rounded-full bg-green-600 p-2 shadow-lg transition-colors hover:bg-green-700 ${hideOnMobile ? "hidden lg:block" : ""}`}
+        >
+          {whatsappIco}
+        </a>
     )
 }

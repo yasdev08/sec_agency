@@ -1,18 +1,14 @@
-"use client";
+import type { Metadata } from "next";
+import LegalPage from "@/components/legalPage";
 
-import { motion } from "framer-motion";
-import { Lock, Eye, FileText, ShieldAlert, Cookie, FileCode2, Fence, Ban } from "lucide-react";
-import Link from "next/link";
-
-const fadeIn = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
+export const metadata: Metadata = {
+  title: "Mentions légales",
+  alternates: { canonical: "/mentions-legales" },
 };
+
 const legalSections = [
   {
     title: "Identification de l’entreprise",
-    icon: FileText,
     content: (
       <>
         <b>Nom commercial</b> : Cyno Protection Service <br />
@@ -37,7 +33,6 @@ const legalSections = [
   },
   {
     title: "Autorisation Administrative CNAPS",
-    icon: Lock,
     content: (
       <>
         <b>Numéro d'autorisation CNAPS</b> :{" "}
@@ -50,7 +45,6 @@ const legalSections = [
   },
   {
     title: "Hébergement du site internet",
-    icon: FileCode2,
     content: (
       <>
         <b>Hébergeur </b>:  Vercel
@@ -63,7 +57,6 @@ const legalSections = [
   },
   {
     title: "Responsable de la publication",
-    icon: Eye,
     content: (
       <>
         <b>Responsable légal</b> : Cyno Protection Service<br/>
@@ -73,7 +66,6 @@ const legalSections = [
   },
   {
     title: "Protection des données personnelles (RGPD)",
-    icon: ShieldAlert,
     content: (<>
     
     <b>Données collectées </b>: <br/>
@@ -87,7 +79,6 @@ Pour exercer ces droits, vous pouvez contacter : contact@cpservice.pro
   },
   {
     title: "Utilisation de cookies",
-    icon: Cookie,
     content: (<>
     
     Le site Cyno Protection Service utilise des cookies.
@@ -98,7 +89,6 @@ Pour exercer ces droits, vous pouvez contacter : contact@cpservice.pro
   },
   {
     title: "Propriété intellectuelle",
-    icon: Fence,
     content: (<>
     
     Tout le contenu du site Cyno Protection Service (textes, images, logos, graphismes, vidéos, etc.) est protégé par les dispositions du Code de la Propriété Intellectuelle. Toute reproduction, distribution, modification, adaptation, retransmission ou publication, même partielle, est strictement interdite sans l’accord écrit préalable de Cyno Protection Service.
@@ -109,7 +99,6 @@ Pour exercer ces droits, vous pouvez contacter : contact@cpservice.pro
   },
   {
     title: "Limitations de responsabilité",
-    icon: Ban,
     content: (<>
     
     Cyno Protection Service ne pourra être tenu responsable des dommages matériels ou immatériels liés à l’utilisation du site (bugs, incompatibilités, etc.).
@@ -122,60 +111,10 @@ Pour exercer ces droits, vous pouvez contacter : contact@cpservice.pro
 
 export default function LegalNoticePage() {
   return (
-    <div className="bg-gradient-to-b from-gray-100 to-white min-h-screen">
-      <motion.section
-        className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto"
-        initial="initial"
-        animate="animate"
-        variants={{ animate: { transition: { staggerChildren: 0.1 } } }}
-      >
-        <motion.h1
-          className="text-4xl md:text-5xl font-bold text-center mb-8 text-gray-800"
-          variants={fadeIn}
-        >
-          Mentions Légales
-        </motion.h1>
-
-        <motion.p
-          className="text-xl text-center mb-16 text-gray-600"
-          variants={fadeIn}
-        >
-          Veuillez lire attentivement cette notice légale. Elle contient des
-          informations importantes sur vos droits et obligations.{" "}
-        </motion.p>
-
-        {legalSections.map((section, index) => (
-          <motion.div key={index} className="mb-12" variants={fadeIn}>
-            <div className="flex items-center mb-4">
-              <section.icon className="w-8 h-8 text-logcol1 mr-3" />
-              <h2 className="text-2xl font-semibold text-gray-800">
-                {section.title}
-              </h2>
-            </div>
-            <p className="text-gray-600 leading-relaxed">{section.content}</p>
-          </motion.div>
-        ))}
-
-        <motion.div
-          className="mt-16 bg-logcol1 text-white rounded-lg p-8 shadow-xl"
-          variants={fadeIn}
-        >
-          <h2 className="text-2xl font-bold mb-4">Des questions ou des préoccupations ?</h2>
-          <p className="mb-6">
-          Si vous avez des questions ou des préoccupations concernant nos politiques juridiques, n'hésitez pas à nous contacter.
-
-          </p>
-          <Link href="/#contact">
-            <button className="bg-white text-logcol1 px-6 py-3 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors duration-300">
-            Contactez nous
-            </button>
-          </Link>
-        </motion.div>
-
-        <motion.p className="text-center text-gray-500 mt-16" variants={fadeIn}>
-        Dernière mise à jour: {new Date().toLocaleDateString()}
-        </motion.p>
-      </motion.section>
-    </div>
+    <LegalPage
+      title="Mentions légales"
+      intro="Les informations légales de Cyno Protection Service et l'usage de vos données."
+      sections={legalSections}
+    />
   );
 }

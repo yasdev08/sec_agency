@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars -- page disabled, content kept for later */
 'use client'
 
 import { useState } from 'react'
